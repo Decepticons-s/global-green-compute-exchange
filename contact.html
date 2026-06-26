@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact | GreenCompute Exchange</title>
+    <link rel="icon" href="./favicon.svg" />
+    <link rel="stylesheet" href="./styles.css?v=20260626-contact-align" />
+  </head>
+  <body data-page="contact">
+    <header class="site-header">
+      <a class="brand" href="./index.html" aria-label="GreenCompute Exchange home">
+        <span class="brand-mark">GCX</span>
+        <span>GreenCompute Exchange</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="./index.html#market-data" data-i18n="common.nav.marketData">Market Data</a>
+        <a href="./index.html#access" data-i18n="common.nav.access">Compute Access</a>
+        <a href="./index.html#infrastructure" data-i18n="common.nav.infrastructure">Infrastructure</a>
+        <a href="./contact.html" data-i18n="common.nav.contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="language-toggle" type="button" data-language-toggle aria-label="Switch language">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M2 12h20"></path>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span data-language-label>EN</span>
+        </button>
+        <a class="header-cta" href="./contact.html" data-i18n="common.contactUs">Contact us</a>
+      </div>
+    </header>
+
+    <main class="contact-main">
+      <section class="contact-shell" aria-labelledby="contactTitle">
+        <div class="contact-copy">
+          <h1 id="contactTitle" data-i18n="contact.heading">Contact</h1>
+          <p data-i18n="contact.body">Get in touch with GreenCompute Exchange</p>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <label class="contact-field">
+            <span data-i18n="contact.label.email">Email</span>
+            <input name="email" type="email" autocomplete="email" required placeholder="name@email.com" data-i18n-placeholder="contact.placeholder.email" />
+          </label>
+          <label class="contact-field message-field">
+            <span data-i18n="contact.label.message">Message</span>
+            <textarea name="message" rows="6" required placeholder="How can we help?" data-i18n-placeholder="contact.placeholder.message"></textarea>
+          </label>
+          <div class="contact-submit">
+            <button class="form-button" type="submit" data-i18n="contact.submit">Send message</button>
+            <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <a class="brand" href="./index.html" aria-label="GreenCompute Exchange home">
+          <span class="brand-mark">GCX</span>
+          <span>GreenCompute Exchange</span>
+        </a>
+        <p data-i18n="common.footer.summary">Compute market data, verified access, and settlement infrastructure.</p>
+      </div>
+      <div class="footer-links" aria-label="Footer links">
+        <a href="./index.html#market-data" data-i18n="common.footer.platform">Platform</a>
+        <a href="./insights.html" data-i18n="common.footer.insights">Insights</a>
+        <a href="./careers.html" data-i18n="common.footer.careers">Careers</a>
+        <a href="./trust-center.html" data-i18n="common.footer.trust">Trust Center</a>
+        <a href="./regulatory.html" data-i18n="common.footer.regulatory">Regulatory</a>
+        <a href="./privacy.html" data-i18n="common.footer.privacy">Privacy Policy</a>
+        <a href="./terms.html" data-i18n="common.footer.terms">Terms of Use</a>
+        <a href="./contact.html" data-i18n="common.footer.contact">Contact</a>
+      </div>
+      <p class="copyright" data-i18n="common.footer.copyright">Copyright © 2026 GreenCompute Exchange. All rights reserved.</p>
+    </footer>
+
+    <script src="./site.js?v=20260626-contact-align"></script>
+    <script>
+      const form = document.querySelector("#contactForm");
+      const note = document.querySelector("#formNote");
+      const translate = (key) => window.GCXLanguage?.translate(key) || key;
+      const setNote = (key) => {
+        note.dataset.i18n = key;
+        note.textContent = translate(key);
+      };
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const formData = new FormData(form);
+        const email = String(formData.get("email") || "").trim();
+        const message = String(formData.get("message") || "").trim();
+
+        if (!email || !message) {
+          setNote("contact.formError");
+          return;
+        }
+
+        setNote("contact.formSuccess");
+        form.reset();
+      });
+    </script>
+  </body>
+</html>
